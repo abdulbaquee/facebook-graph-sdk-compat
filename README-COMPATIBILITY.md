@@ -1,39 +1,32 @@
-# Facebook Graph SDK 5.7.0 compatibility packaging
+# Facebook Graph SDK 5.7.0-patch2 local compatibility candidate
 
-**Internal compatibility identifier: 5.7.0-patch1. This is NOT an official
-Facebook release.** This independent local repository prepares an internally
-maintained compatibility packaging; organizational ownership and canonical URL
-must be approved before publication. No organization/remote is invented here.
-
-Base: official facebook/php-graph-sdk 5.7.0, immutable commit
+This is an internal metadata-only candidate, not an official Facebook release.
+Derived from immutable compatibility release 5.7.0-patch1 at
+`d866cb05ff2fb4b4dbc829b9dc96506e7633789c`, based on upstream 5.7.0 at
 `2d8250638b33d73e7a87add65f47fabf91f8ad9b`.
-All runtime PHP source files are unchanged. The full verified upstream source
-archive content, license, copyright notices, namespace and autoload behavior
-are preserved. Only composer.json metadata and these provenance documents differ.
 
-Certified PHP8 target: **8.2.35 only**, not a general PHP8 support claim.
-Requirement: `^5.4 || ^7.0 || 8.2.35`. Existing PHP5/7 declarations are retained;
-targeted PHP7.4.33 backward tests passed. Runtime PHP8 deprecations remain.
+All 76 SDK runtime PHP files, license notices, dependencies and Composer autoload
+mappings remain unchanged. Only composer.json, this document and compatibility
+provenance differ from patch1. Historical PHP 5/7 declarations are preserved, not
+newly certified. The only claimed PHP 8 engines are exact 8.1.2, 8.1.34 and 8.2.35.
+The 8.1.2 test build is Ubuntu 8.1.2-1ubuntu2.28 (PHP_VERSION_ID 80102).
 
-`PHASE5B2_RESUMED_CERTIFICATION_REPORT.md` (hash in the JSON provenance) records
-104 SDK assertions plus 53 actual-controller/model assertions with fake
-transport. This is not live provider approval, security-advisory clearance or
-deployment readiness. Scalar malformed Graph data retains the pre-existing
-TypeError observed on PHP7.4.33 and PHP8.2.35; no runtime guard was added.
+PHP requirement: `^5.4 || ^7.0 || 8.1.2 || 8.1.34 || 8.2.35`.
 
-See `COMPATIBILITY-PROVENANCE.json`, `RUNTIME-SHA256SUMS` and
-`UPSTREAM-SHA256SUMS`. The upstream checksum manifest describes the original
-archive: its composer.json hash intentionally differs from compatibility
-metadata. Runtime checksums verify unchanged PHP source.
+Offline certification executes 104 SDK/wrapper assertions and 53 actual legacy
+Facebook/Instagram controller/model assertions per runtime, including app2
+initial linking, relinking and reauthentication. HTTP and persistence boundaries
+use synthetic fixtures only. Machine-readable outcomes are in compatibility
+provenance; external evidence identifier: facebook-sdk-patch2-local-20261029.
+Previous certification evidence remains immutable and separately retained.
 
-Upstream license: **Facebook Platform**, retained verbatim in `LICENSE` and
-source headers. Compatibility changes are only a version field and the narrowly
-targeted PHP requirement; no runtime dependencies were added.
+Existing deprecations and malformed scalar Graph-data TypeError are retained.
+This is not remote Apache/New Relic, provider acceptance, database, deployment or
+security certification. The separate AgencyPlatform fixture discrepancy is not
+changed. The Facebook Platform license is preserved verbatim.
 
-The local Git commit/tag is unsigned. No approved signing infrastructure was
-provided. No publication/push or canonical remote is configured. Git identities
-use an explicitly synthetic local preparation identity, not an organizational
-maintainer claim. Fixed commit/tag dates and file hashes support reproduction.
-Future canonical publication must preserve the reviewed commit/tag and provide
-organization-approved ownership, immutable retrieval and applicable license
-approval. Application repositories must not depend on a developer-local path.
+No Git metadata, commit, tag, signing or publication is part of this candidate.
+Any private publication and subsequent application lockfile change require
+separate owner approval. Do not move patch1 or use a developer-local dependency
+path in a deployment lockfile. RUNTIME-SHA256SUMS and UPSTREAM-SHA256SUMS remain
+the original immutable source manifests.

@@ -1,32 +1,78 @@
 {
-  "candidate_composer_json_sha256": "5ce2f095ee0b7b7f7eb0905ab78ee0efff09a588430b030f40ecc66f38c51f6b",
+  "base_compatibility_commit": "d866cb05ff2fb4b4dbc829b9dc96506e7633789c",
+  "candidate_composer_json_sha256": "6554164e8faf29f7aa4d064bc937c407a158d67a29bfa34cdd7e54e69a831033",
+  "certification_evidence_identifier": "facebook-sdk-patch2-local-20261029",
   "certification_report": "PHASE5B2_RESUMED_CERTIFICATION_REPORT.md",
   "certification_report_sha256": "d3c4eedfe63d988f573cfbec4e024b49ff4945d03d1b55b596b62bbfd1bb8d80",
-  "certification_scope": "Offline mocked SDK104 assertions plus actual controller/model53 assertions; targeted PHP7.4.33 parity; not live provider/security/deployment certification",
-  "certified_php8_target": "8.2.35",
-  "compatibility_identifier": "5.7.0-patch1",
+  "certification_scope": "104 offline SDK/wrapper assertions and 53 actual legacy Facebook/Instagram controller/model assertions on each named CLI runtime; fake transport/in-memory persistence only; no live provider, database, Apache or deployment certification",
+  "certified_php8_target": [
+    "8.1.2-1ubuntu2.28",
+    "8.1.34",
+    "8.2.35"
+  ],
+  "compatibility_identifier": "5.7.0-patch2",
+  "dual_runtime_certification": {
+    "8.1.2-1ubuntu2.28": {
+      "controllers": {
+        "PASS": true,
+        "assertions": 53,
+        "deprecations": 105
+      },
+      "sdk": {
+        "PASS": true,
+        "assertions": 104,
+        "deprecations": 172
+      }
+    },
+    "8.1.34": {
+      "controllers": {
+        "PASS": true,
+        "assertions": 53,
+        "deprecations": 105
+      },
+      "sdk": {
+        "PASS": true,
+        "assertions": 104,
+        "deprecations": 172
+      }
+    },
+    "8.2.35": {
+      "controllers": {
+        "PASS": true,
+        "assertions": 53,
+        "deprecations": 108
+      },
+      "sdk": {
+        "PASS": true,
+        "assertions": 104,
+        "deprecations": 172
+      }
+    }
+  },
   "known_limitations": [
-    "Unchanged PHP8 deprecations",
-    "Scalar Graph data fault injection retains pre-existing TypeError",
-    "Compatibility packaging is not security-advisory clearance",
-    "No organizational remote or signing identity established"
+    "Existing E_DEPRECATED events retained",
+    "Scalar malformed Graph data retains pre-existing TypeError",
+    "CLI/offline tests do not certify remote Apache, New Relic, browser OAuth or live persistence",
+    "No security-advisory clearance",
+    "Local candidate not committed, tagged, signed or published"
   ],
   "license_file_sha256": "fa206b6ec69c8bd8ebfb2ccd8cb437a5fbcbef01ddc5033d5426fbac1fc32979",
   "metadata_changes": {
     "require.php": {
-      "new": "^5.4 || ^7.0 || 8.2.35",
-      "old": "^5.4|^7.0"
+      "new": "^5.4 || ^7.0 || 8.1.2 || 8.1.34 || 8.2.35",
+      "old": "^5.4 || ^7.0 || 8.2.35"
     },
     "version": {
-      "new": "5.7.0-patch1",
-      "old": null
+      "new": "5.7.0-patch2",
+      "old": "5.7.0-patch1"
     }
   },
   "official_facebook_release": false,
   "package": "facebook/graph-sdk",
-  "php_requirement": "^5.4 || ^7.0 || 8.2.35",
-  "preparation_status": "Local canonical-source candidate; not published; organizational canonical URL/ownership approval pending",
-  "prepared_date": "2026-10-27",
+  "php_requirement": "^5.4 || ^7.0 || 8.1.2 || 8.1.34 || 8.2.35",
+  "preparation_status": "Validated local metadata-only candidate; not committed, tagged, signed or published",
+  "prepared_date": "2026-10-29",
+  "previous_compatibility_release": "5.7.0-patch1",
   "publication_gate": "Approved organization-controlled immutable canonical Git/package URL; no developer-local path dependency",
   "runtime_php_files": 76,
   "runtime_php_modified_files": 0,
