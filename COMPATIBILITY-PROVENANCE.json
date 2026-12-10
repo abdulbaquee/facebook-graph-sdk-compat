@@ -1,16 +1,19 @@
 {
-  "base_compatibility_commit": "d866cb05ff2fb4b4dbc829b9dc96506e7633789c",
-  "candidate_composer_json_sha256": "6554164e8faf29f7aa4d064bc937c407a158d67a29bfa34cdd7e54e69a831033",
-  "certification_evidence_identifier": "facebook-sdk-patch2-local-20261029",
-  "certification_report": "PHASE5B2_RESUMED_CERTIFICATION_REPORT.md",
-  "certification_report_sha256": "d3c4eedfe63d988f573cfbec4e024b49ff4945d03d1b55b596b62bbfd1bb8d80",
+  "base_compatibility_commit": "66d527edb89e1610a2ef755182f6f74daef96e4c",
+  "base_compatibility_tree": "783e6fed308725ce2037e7d36e5a015e13425bbd",
+  "candidate_composer_json_sha256": "befb522a9ff27680ac3633a119ead48d62fb0e008dd87aa20979cb1c56f6b681",
+  "certification_evidence_identifier": "facebook-sdk-php833-certification-20261210",
+  "certification_evidence_manifest_sha256": "90b4d833ec15420366d4b2409a15614cc3cd1671bcb6fdb7880a907145a28569",
+  "certification_report": "H-03-20261210-DEP2A-EXEC3.md",
+  "certification_report_sha256": "3ebc1f56ea3e0b37c6eb1cea55044bfd1526480171fe245dca1d053d187cc8b1",
   "certification_scope": "104 offline SDK/wrapper assertions and 53 actual legacy Facebook/Instagram controller/model assertions on each named CLI runtime; fake transport/in-memory persistence only; no live provider, database, Apache or deployment certification",
   "certified_php8_target": [
     "8.1.2-1ubuntu2.28",
     "8.1.34",
-    "8.2.35"
+    "8.2.35",
+    "8.3.33"
   ],
-  "compatibility_identifier": "5.7.0-patch2",
+  "compatibility_identifier": "5.7.0-patch3",
   "dual_runtime_certification": {
     "8.1.2-1ubuntu2.28": {
       "controllers": {
@@ -47,32 +50,67 @@
         "assertions": 104,
         "deprecations": 172
       }
+    },
+    "8.3.33": {
+      "controllers": {
+        "PASS": true,
+        "assertions": 53,
+        "deprecations": 108
+      },
+      "sdk": {
+        "PASS": true,
+        "assertions": 104,
+        "deprecations": 172
+      },
+      "lint": {
+        "PASS": true,
+        "files": 84,
+        "scope": "76 SDK runtime files, five consumer files and three certification assets"
+      },
+      "new_or_unclassified_diagnostics": 0,
+      "tested_package_commit": "66d527edb89e1610a2ef755182f6f74daef96e4c",
+      "source": "Accepted patch2 runtime certification; no candidate recertification performed"
     }
+  },
+  "historical_certification": {
+    "evidence_identifier": "facebook-sdk-patch2-local-20261029",
+    "report": "PHASE5B2_RESUMED_CERTIFICATION_REPORT.md",
+    "report_sha256": "d3c4eedfe63d988f573cfbec4e024b49ff4945d03d1b55b596b62bbfd1bb8d80",
+    "php_targets": [
+      "8.1.2-1ubuntu2.28",
+      "8.1.34",
+      "8.2.35"
+    ]
   },
   "known_limitations": [
     "Existing E_DEPRECATED events retained",
     "Scalar malformed Graph data retains pre-existing TypeError",
     "CLI/offline tests do not certify remote Apache, New Relic, browser OAuth or live persistence",
     "No security-advisory clearance",
-    "Local candidate not committed, tagged, signed or published"
+    "Local candidate not committed, tagged, signed or published",
+    "Historical PHP5/7 declarations are preserved, not newly certified",
+    "Exact tested PHP versions only; no blanket PHP8.2/8.3 patch-line support claim",
+    "No native HTTP/TLS, comprehensive package or application compatibility claim",
+    "Composer metadata recognition and clean-install/platform verification remain pending",
+    "No runtime certification was repeated for this metadata-only candidate"
   ],
   "license_file_sha256": "fa206b6ec69c8bd8ebfb2ccd8cb437a5fbcbef01ddc5033d5426fbac1fc32979",
   "metadata_changes": {
     "require.php": {
-      "new": "^5.4 || ^7.0 || 8.1.2 || 8.1.34 || 8.2.35",
-      "old": "^5.4 || ^7.0 || 8.2.35"
+      "new": "^5.4 || ^7.0 || 8.1.2 || 8.1.34 || 8.2.35 || 8.3.33",
+      "old": "^5.4 || ^7.0 || 8.1.2 || 8.1.34 || 8.2.35"
     },
     "version": {
-      "new": "5.7.0-patch2",
-      "old": "5.7.0-patch1"
+      "new": "5.7.0-patch3",
+      "old": "5.7.0-patch2"
     }
   },
   "official_facebook_release": false,
   "package": "facebook/graph-sdk",
-  "php_requirement": "^5.4 || ^7.0 || 8.1.2 || 8.1.34 || 8.2.35",
-  "preparation_status": "Validated local metadata-only candidate; not committed, tagged, signed or published",
-  "prepared_date": "2026-10-29",
-  "previous_compatibility_release": "5.7.0-patch1",
+  "php_requirement": "^5.4 || ^7.0 || 8.1.2 || 8.1.34 || 8.2.35 || 8.3.33",
+  "preparation_status": "Isolated metadata-only candidate; static JSON/hash checks only; Composer/install verification and independent candidate review pending; unstaged, uncommitted, untagged and unpublished",
+  "prepared_date": "2026-12-10",
+  "previous_compatibility_release": "5.7.0-patch2",
   "publication_gate": "Approved organization-controlled immutable canonical Git/package URL; no developer-local path dependency",
   "runtime_php_files": 76,
   "runtime_php_modified_files": 0,
@@ -155,7 +193,7 @@
     "src/Facebook/polyfills.php": "8d13e3af72ebfb41ef3afe4380174842d622997dba03a222f0b0765bd84b2bad"
   },
   "schema_version": 1,
-  "support_scope": "Preserved historical PHP5/7 declarations; only PHP8.2.35 is claimed as the specifically tested PHP8 target",
+  "support_scope": "Preserved historical PHP5/7 declarations, not newly certified; scoped offline evidence for exact PHP8.1.2-1ubuntu2.28, PHP8.1.34, PHP8.2.35 and PHP8.3.33 only; metadata-only reuse of unchanged patch2 runtime; no general PHP8.2/8.3 or deployment-readiness claim",
   "upstream_archive_sha256": "b8b49e4001a53c730905ae7c7738d3d1ef6647b37b23080a5e2e83760376a694",
   "upstream_archive_url": "https://codeload.github.com/facebook/php-graph-sdk/tar.gz/2d8250638b33d73e7a87add65f47fabf91f8ad9b",
   "upstream_commit": "2d8250638b33d73e7a87add65f47fabf91f8ad9b",
